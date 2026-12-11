@@ -20,7 +20,7 @@ function agedSurface(base,seed=7,kind='wall'){
  const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,1024,1024);
  let n=seed;const rnd=()=>{n=(n*1664525+1013904223)>>>0;return n/4294967296};
  for(let i=0;i<9500;i++){const x=rnd()*1024,y=rnd()*1024,r=2+rnd()*(kind==='wall'?34:20);g.fillStyle='rgba(8,12,13,'+(0.015+rnd()*.075)+')';g.beginPath();g.ellipse(x,y,r,r*(.25+rnd()),rnd()*3.14,0,Math.PI*2);g.fill()}
- for(let i=0;i<kind==='wall'?95:45;i++){const x=rnd()*1024,y=rnd()*1024;g.strokeStyle='rgba(7,10,11,'+(0.08+rnd()*.18)+')';g.lineWidth=.6+rnd()*2;g.beginPath();g.moveTo(x,y);let px=x,py=y;for(let k=0;k<5+rnd()*9;k++){px+=(rnd()-.5)*34;py+=4+rnd()*20;g.lineTo(px,py)}g.stroke()}
+ for(let i=0;i<(kind==='wall'?95:45);i++){const x=rnd()*1024,y=rnd()*1024;g.strokeStyle='rgba(7,10,11,'+(0.08+rnd()*.18)+')';g.lineWidth=.6+rnd()*2;g.beginPath();g.moveTo(x,y);let px=x,py=y;for(let k=0;k<5+rnd()*9;k++){px+=(rnd()-.5)*34;py+=4+rnd()*20;g.lineTo(px,py)}g.stroke()}
  if(kind==='wall'){for(let i=0;i<24;i++){const x=rnd()*1024,y=rnd()*1024;g.strokeStyle='rgba(20,24,23,.22)';g.lineWidth=1.2;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*35,y+18+rnd()*50);g.lineTo(x+(rnd()-.5)*55,y+35+rnd()*65);g.stroke()}}
  else {for(let i=0;i<80;i++){const x=rnd()*1024,y=rnd()*1024;const grad=g.createRadialGradient(x,y,1,x,y,12+rnd()*35);grad.addColorStop(0,'rgba(170,180,178,.16)');grad.addColorStop(1,'rgba(170,180,178,0)');g.fillStyle=grad;g.fillRect(x-40,y-40,80,80)}}
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(kind==='wall'?2:3,kind==='wall'?5:8);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t
