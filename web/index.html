@@ -133,6 +133,72 @@ for(const z of [-6,-12,-19,-25]){
  const l=new THREE.PointLight(0x9fbac2,deviceTier==='high'?10:6,7,2);l.position.set(0,3.25,z);scene.add(l);
 }
 
+// HIGH-DETAIL HOSPITAL ASSET PASS — handcrafted game-ready geometry.
+const detailMetal=mat(0x596064,.38,.82), enamel=mat(0x9ba09a,.62,.18), darkRubber=mat(0x111719,.92), fabric=mat(0x777c75,.98), stainedFabric=mat(0x555e5b,.99);
+function wheelAt(parent,x,y,z,r=.105){
+ const w=new THREE.Mesh(new THREE.TorusGeometry(r*.72,r*.28,8,16),darkRubber);w.rotation.y=Math.PI/2;w.position.set(x,y,z);parent.add(w);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(r*.28,r*.28,.035,12),detailMetal);hub.rotation.z=Math.PI/2;hub.position.copy(w.position);parent.add(hub);
+}
+function detailedGurney(x,z,angle=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=angle;scene.add(g);
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(1.05,.095,2.05),detailMetal);frame.position.y=.78;g.add(frame);
+ const mattress=new THREE.Mesh(new THREE.BoxGeometry(.96,.18,1.94),new THREE.MeshStandardMaterial({color:0x8d938b,roughness:.98}));mattress.position.y=.91;g.add(mattress);
+ const sheet=new THREE.Mesh(new THREE.BoxGeometry(.91,.055,1.23),fabric);sheet.position.set(0,1.025,.25);sheet.rotation.x=-.035;g.add(sheet);
+ const pillow=new THREE.Mesh(new THREE.BoxGeometry(.68,.12,.38),stainedFabric);pillow.position.set(0,1.04,-.59);g.add(pillow);
+ for(const xx of [-.46,.46])for(const zz of [-.82,.82]){
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.62,10),detailMetal);leg.position.set(xx,.43,zz);g.add(leg);wheelAt(g,xx,.12,zz,.09);
+ }
+ for(const xx of [-.53,.53]){
+  const rail=new THREE.Mesh(new THREE.BoxGeometry(.035,.27,1.22),detailMetal);rail.position.set(xx,1.1,-.02);g.add(rail);
+  for(let k=0;k<5;k++){const bar=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.22,7),enamel);bar.position.set(xx,1.08,-.5+k*.24);g.add(bar)}
+ }
+ for(const xx of [-.39,.39]){const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.12,10),rust);hinge.rotation.z=Math.PI/2;hinge.position.set(xx,.79,-.88);g.add(hinge)}
+ return g;
+}
+detailedGurney(-2.45,-8.2,-.08);detailedGurney(2.25,-23.3,.13);
+function wheelchair(x,z,rot=0){
+ const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);
+ const seat=new THREE.Mesh(new THREE.BoxGeometry(.58,.10,.56),darkRubber);seat.position.y=.58;g.add(seat);
+ const back=new THREE.Mesh(new THREE.BoxGeometry(.58,.68,.09),stainedFabric);back.position.set(0,.94,-.25);g.add(back);
+ for(const xx of [-.34,.34]){
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.39,.025,8,28),detailMetal);rim.position.set(xx,.48,0);rim.rotation.y=Math.PI/2;g.add(rim);
+  const tire=new THREE.Mesh(new THREE.TorusGeometry(.34,.055,8,28),darkRubber);tire.position.set(xx,.48,0);tire.rotation.y=Math.PI/2;g.add(tire);
+  for(let k=0;k<8;k++){const a=k*Math.PI/4;const spoke=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.66,5),enamel);spoke.rotation.z=a;spoke.rotation.y=Math.PI/2;spoke.position.set(xx,.48,0);g.add(spoke)}
+  wheelAt(g,xx,.16,.42,.105);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.06,.07,.52),detailMetal);arm.position.set(xx,.92,-.02);g.add(arm);
+ }
+ const foot=new THREE.Mesh(new THREE.BoxGeometry(.55,.045,.28),detailMetal);foot.position.set(0,.28,.47);g.add(foot);
+ return g;
+}
+wheelchair(2.65,-5.5,-.22);wheelchair(-2.7,-19.7,.16);
+function detailedCabinet(x,z){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const body=new THREE.Mesh(new THREE.BoxGeometry(.72,1.08,.48),enamel);body.position.y=1.05;g.add(body);
+ for(let i=0;i<3;i++){
+  const drawer=new THREE.Mesh(new THREE.BoxGeometry(.67,.27,.025),mat(0x737d7d,.55,.4));drawer.position.set(0,.7+i*.32,.25);g.add(drawer);
+  const pull=new THREE.Mesh(new THREE.BoxGeometry(.19,.025,.035),detailMetal);pull.position.set(0,.75+i*.32,.28);g.add(pull);
+ }
+ for(const xx of [-.28,.28])for(const zz of [-.17,.17]){
+  const foot=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.16,8),detailMetal);foot.position.set(xx,.5,zz);g.add(foot);
+ }
+}
+detailedCabinet(-3.05,-1.2);detailedCabinet(3.05,-16.4);
+function ceilingDamage(x,z){
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(1.2,.06,1.05),mat(0x252d30,.98));panel.position.set(x,3.79,z);panel.rotation.z=(Math.random()-.5)*.13;scene.add(panel);
+ const edge=new THREE.Mesh(new THREE.BoxGeometry(1.28,.035,.06),detailMetal);edge.position.set(x,3.72,z+.52);scene.add(edge);
+ for(let i=0;i<3;i++){const wire=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(x-.3+i*.25,3.8,z),new THREE.Vector3(x-.25+i*.25,3.25,z+.12),new THREE.Vector3(x-.18+i*.25,2.95,z+.18)]),12,.012,5,false),darkRubber);scene.add(wire)}
+}
+ceilingDamage(2.2,-13.4);ceilingDamage(-1.1,-22.7);
+function wetPatch(x,z,sx,sz){
+ const shape=new THREE.Shape();shape.moveTo(-sx*.5,0);shape.quadraticCurveTo(-sx*.2,-sz*.6,sx*.18,-sz*.42);shape.quadraticCurveTo(sx*.62,-sz*.2,sx*.5,sz*.18);shape.quadraticCurveTo(0,sz*.6,-sx*.5,0);
+ const mesh=new THREE.Mesh(new THREE.ShapeGeometry(shape),new THREE.MeshStandardMaterial({color:0x263437,roughness:.16,metalness:.22,transparent:true,opacity:.52,side:THREE.DoubleSide}));mesh.rotation.x=-Math.PI/2;mesh.position.set(x,.012,z);scene.add(mesh);
+}
+wetPatch(-1.9,-4.7,1.8,1.25);wetPatch(1.3,-15.5,2.3,1.4);wetPatch(-.5,-25.4,2.7,1.2);
+// Fine suspended dust catches the flashlight cone without heavy post-processing.
+const dustCount=deviceTier==='high'?260:deviceTier==='medium'?150:70,dustPositions=new Float32Array(dustCount*3);
+for(let i=0;i<dustCount;i++){dustPositions[i*3]=(Math.random()-.5)*7;dustPositions[i*3+1]=.25+Math.random()*3;dustPositions[i*3+2]=1-Math.random()*29}
+const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPositions,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xc7d0c9,size:.018,transparent:true,opacity:.32,depthWrite:false}));scene.add(dust);
 // First-person body: visible sleeve, forearm, hand and a working flashlight.
 const arms=new THREE.Group();camera.add(arms);arms.position.set(0,0,0);
 const sleeveMat=mat(0x202b32,.9),skinMat=mat(0xb98263,.82),gloveMat=mat(0x343b3d,.8),torchMat=mat(0x171d20,.35,.8);
