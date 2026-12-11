@@ -29,6 +29,17 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Create temporary signing keystore
+        working-directory: Godot
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -keypass android \
+            -alias androiddebugkey \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+
       - name: Prepare export directory
         run: mkdir -p Godot/build
 
@@ -42,6 +53,9 @@ jobs:
           presets_to_export: Android
           use_preset_export_path: true
           verbose: true
+
+      - name: Verify APK
+        run: test -s Godot/build/DEAD_ZONE-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
