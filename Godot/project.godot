@@ -1,0 +1,24 @@
+; DEAD ZONE - Godot mobile prototype
+; Active Godot project lives in /Godot. The original Unity prototype is preserved.
+
+config_version=5
+
+[application]
+config/name="DEAD ZONE"
+run/main_scene="res://Scenes/hospital.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/description="A story-driven first-person survival horror prototype for Android."
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.018, 0.024, 0.03, 1)
