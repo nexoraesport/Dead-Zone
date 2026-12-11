@@ -24,20 +24,30 @@ In 2034, forty-seven days after the outbreak, former emergency doctor Elias rece
 5. **Mobile realism:** atmosphere, lighting, audio, animation, and detailed environments are balanced against device performance.
 
 ## First playable milestone — 0.1
-- Main menu and new game flow
-- First-person mobile movement/look prototype
-- One abandoned-hospital story level
-- Basic infected AI prototype
-- Interactions, clues, dialogue, and objective tracking
-- Basic inventory and save/load foundation
+- First-person movement controller
+- Touch joystick and look-pad scripts
+- Interaction raycast and interact button hook
+- Story clue and objective update
+- Basic infected perception prototype (sight and sound stimulus)
+- One-click hospital greybox scene builder
+
+## Start here
+1. Install Unity 6 with Android Build Support, Android SDK & NDK Tools, and OpenJDK.
+2. Create a **3D (URP)** project in Unity Hub.
+3. Copy this repository's `Assets` folder into the new project's root.
+4. Open the project and wait for scripts to compile.
+5. In Unity, select **DEAD ZONE → Create Hospital Blockout**.
+6. Open `Assets/Scenes/Hospital_Chapter01.unity` and press Play.
+
+Detailed instructions and prototype limitations are in [Docs/UNITY_SETUP.md](Docs/UNITY_SETUP.md).
 
 ## Repository layout
-- `Assets/` — Unity scenes, scripts, prefabs, materials, audio, and UI
-- `Docs/` — design, story, technical plan, and milestone notes
-- `ProjectSettings/` — Unity project configuration (created in the Unity project)
+- `Assets/Scripts/` — player, UI, interaction, narrative, and infected prototype scripts
+- `Assets/Editor/` — editor tool that creates the hospital greybox scene
+- `Docs/` — game design, story, Android plan, and setup notes
 
 ## Development status
-This repository currently contains the project foundation and design documentation. A playable Android build requires opening the project in Unity 6, importing the assets, configuring Android Build Support, and testing on a physical device. No APK is claimed to exist yet.
+The repository now contains the first code foundation and an Editor scene generator. It is **not yet a complete Unity project or a compiled APK**. The generated hospital is a greybox made from placeholder shapes; original art, animations, sound, navigation, subtitle UI, save/load, and device testing are still future tasks.
 
 ## Performance promise
 Visual quality will be scalable. High-end lighting and effects are targets for capable devices; lower settings will prioritize stable frame rate and readability on entry-level Android phones.
