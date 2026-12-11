@@ -75,7 +75,8 @@ func _build_hospital() -> void:
 
 	var world_environment := WorldEnvironment.new()
 	var environment := Environment.new()
-	environment.background_mode = Environment.BG_SKY
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color(0.018, 0.024, 0.03)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(0.18, 0.21, 0.23)
 	environment.ambient_light_energy = 0.35
